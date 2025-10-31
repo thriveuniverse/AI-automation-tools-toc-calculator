@@ -1,0 +1,7 @@
+{
+  "Zapier":   { "planBaseMonthly": 100, "includedOperations": 200000, "overageCostPerOperation": 0.0005, "selfHostInfraMonthly": 0,   "adminHoursPerMonth": 8,  "adminHourlyRate": 45 },
+  "Make":     { "planBaseMonthly": 99,  "includedOperations": 200000, "overageCostPerOperation": 0.0004, "selfHostInfraMonthly": 0,   "adminHoursPerMonth": 10, "adminHourlyRate": 45 },
+  "n8n":      { "planBaseMonthly": 0,   "includedOperations": 0,      "overageCostPerOperation": 0,      "selfHostInfraMonthly": 120, "adminHoursPerMonth": 14, "adminHourlyRate": 45 },
+  "Workato":  { "planBaseMonthly": 250, "includedOperations": 400000, "overageCostPerOperation": 0.0004, "selfHostInfraMonthly": 0,   "adminHoursPerMonth": 10, "adminHourlyRate": 55 },
+  "Custom":   { "planBaseMonthly": 0,   "includedOperations": 0,      "overageCostPerOperation": 0.0005, "selfHostInfraMonthly": 150, "adminHoursPerMonth": 16, "adminHourlyRate": 55 }
+}

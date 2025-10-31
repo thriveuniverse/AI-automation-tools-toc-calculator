@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TCO for Automation Stack</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="page-header">
+    <h1>TCO for Automation Stack</h1>
+    <p>Estimate the total cost of ownership for your automation stack with transparent assumptions.</p>
+  </header>
+
+  <main>
+    <section class="form-section" aria-labelledby="inputsHeading">
+      <h2 id="inputsHeading">Inputs</h2>
+      <form id="tco-form" novalidate>
+        <fieldset>
+          <legend>Horizon</legend>
+          <div class="field-group">
+            <div class="radio-option">
+              <input type="radio" name="horizonMonths" id="horizon12" value="12" />
+              <label for="horizon12">12 months</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="horizonMonths" id="horizon24" value="24" />
+              <label for="horizon24">24 months</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="horizonMonths" id="horizon36" value="36" />
+              <label for="horizon36">36 months</label>
+            </div>
+          </div>
+          <p class="error" id="error-horizonMonths" role="status" aria-live="polite"></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Seats</legend>
+          <div class="field">
+            <label for="seats.count">Total seats</label>
+            <input type="number" id="seats.count" min="0" step="1" />
+            <p class="error" id="error-seats.count" role="status" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="seats.costPerSeatMonthly">Cost per seat (monthly)</label>
+            <input type="number" id="seats.costPerSeatMonthly" min="0" step="0.01" />
+            <p class="error" id="error-seats.costPerSeatMonthly" role="status" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="seats.annualIncreasePct">Annual increase (%)</label>
+            <input type="number" id="seats.annualIncreasePct" min="0" max="100" step="0.1" />
+            <p class="error" id="error-seats.annualIncreasePct" role="status" aria-live="polite"></p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Orchestration</legend>
+          <div class="field">
+            <label for="orchestration.provider">Provider</label>
+            <select id="orchestration.provider">
+              <option value="Zapier">Zapier</option>
+              <option value="Make">Make</option>
+              <option value="n8n">n8n</option>
+              <option value="Workato">Workato</option>
+              <option value="Custom">Custom</option>
+            </select>
+            <p class="error" id="error-orchestration.provider" role="status" aria-live="polite"></p>
+          </div>
+          <div class="grid">
+            <div class="field">
+              <label for="orchestration.planBaseMonthly">Plan base (monthly)</label>
+              <input type="number" id="orchestration.planBaseMonthly" min="0" step="0.01" />
+              <p class="error" id="error-orchestration.planBaseMonthly" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="orchestration.operationsPerMonth">Operations per month</label>
+              <input type="number" id="orchestration.operationsPerMonth" min="0" step="1" />
+              <p class="error" id="error-orchestration.operationsPerMonth" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="orchestration.includedOperations">Included operations</label>
+              <input type="number" id="orchestration.includedOperations" min="0" step="1" />
+              <p class="error" id="error-orchestration.includedOperations" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="orchestration.overageCostPerOperation">Overage cost / operation</label>
+              <input type="number" id="orchestration.overageCostPerOperation" min="0" step="0.0001" />
+              <p class="error" id="error-orchestration.overageCostPerOperation" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="orchestration.selfHostInfraMonthly">Self-host infra (monthly)</label>
+              <input type="number" id="orchestration.selfHostInfraMonthly" min="0" step="0.01" />
+              <p class="error" id="error-orchestration.selfHostInfraMonthly" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="orchestration.adminHoursPerMonth">Admin hours / month</label>
+              <input type="number" id="orchestration.adminHoursPerMonth" min="0" step="0.1" />
+              <p class="error" id="error-orchestration.adminHoursPerMonth" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="orchestration.adminHourlyRate">Admin hourly rate</label>
+              <input type="number" id="orchestration.adminHourlyRate" min="0" step="0.01" />
+              <p class="error" id="error-orchestration.adminHourlyRate" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>LLM / API</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="llm.runsPerMonth">Runs per month</label>
+              <input type="number" id="llm.runsPerMonth" min="0" step="1" />
+              <p class="error" id="error-llm.runsPerMonth" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="llm.inputTokensPerRun">Input tokens / run</label>
+              <input type="number" id="llm.inputTokensPerRun" min="0" step="1" />
+              <p class="error" id="error-llm.inputTokensPerRun" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="llm.outputTokensPerRun">Output tokens / run</label>
+              <input type="number" id="llm.outputTokensPerRun" min="0" step="1" />
+              <p class="error" id="error-llm.outputTokensPerRun" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="llm.pricePer1kInput">Price per 1k input tokens</label>
+              <input type="number" id="llm.pricePer1kInput" min="0" step="0.0001" />
+              <p class="error" id="error-llm.pricePer1kInput" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="llm.pricePer1kOutput">Price per 1k output tokens</label>
+              <input type="number" id="llm.pricePer1kOutput" min="0" step="0.0001" />
+              <p class="error" id="error-llm.pricePer1kOutput" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="llm.embeddingTokensPerMonth">Embedding tokens / month</label>
+              <input type="number" id="llm.embeddingTokensPerMonth" min="0" step="1" />
+              <p class="error" id="error-llm.embeddingTokensPerMonth" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="llm.embeddingPricePer1k">Embedding price per 1k</label>
+              <input type="number" id="llm.embeddingPricePer1k" min="0" step="0.0001" />
+              <p class="error" id="error-llm.embeddingPricePer1k" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="llm.cachingSavingsPct">Caching savings (%)</label>
+              <input type="number" id="llm.cachingSavingsPct" min="0" max="100" step="0.1" />
+              <p class="error" id="error-llm.cachingSavingsPct" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="llm.evalHoursPerMonth">Eval hours / month</label>
+              <input type="number" id="llm.evalHoursPerMonth" min="0" step="0.1" />
+              <p class="error" id="error-llm.evalHoursPerMonth" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="llm.evalHourlyRate">Eval hourly rate</label>
+              <input type="number" id="llm.evalHourlyRate" min="0" step="0.01" />
+              <p class="error" id="error-llm.evalHourlyRate" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Storage</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="storage.gbStored">Storage (GB)</label>
+              <input type="number" id="storage.gbStored" min="0" step="1" />
+              <p class="error" id="error-storage.gbStored" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="storage.pricePerGbPerMonth">Price per GB (monthly)</label>
+              <input type="number" id="storage.pricePerGbPerMonth" min="0" step="0.0001" />
+              <p class="error" id="error-storage.pricePerGbPerMonth" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="storage.gbEgressPerMonth">Egress per month (GB)</label>
+              <input type="number" id="storage.gbEgressPerMonth" min="0" step="1" />
+              <p class="error" id="error-storage.gbEgressPerMonth" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="storage.pricePerGbEgress">Price per GB egress</label>
+              <input type="number" id="storage.pricePerGbEgress" min="0" step="0.0001" />
+              <p class="error" id="error-storage.pricePerGbEgress" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Monitoring</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="monitoring.baseMonthly">Base (monthly)</label>
+              <input type="number" id="monitoring.baseMonthly" min="0" step="0.01" />
+              <p class="error" id="error-monitoring.baseMonthly" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="monitoring.eventsPerMonth">Events per month</label>
+              <input type="number" id="monitoring.eventsPerMonth" min="0" step="1" />
+              <p class="error" id="error-monitoring.eventsPerMonth" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="monitoring.pricePer1kEvents">Price per 1k events</label>
+              <input type="number" id="monitoring.pricePer1kEvents" min="0" step="0.0001" />
+              <p class="error" id="error-monitoring.pricePer1kEvents" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>QA</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="qa.hoursPerMonth">QA hours / month</label>
+              <input type="number" id="qa.hoursPerMonth" min="0" step="0.1" />
+              <p class="error" id="error-qa.hoursPerMonth" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="qa.hourlyRate">QA hourly rate</label>
+              <input type="number" id="qa.hourlyRate" min="0" step="0.01" />
+              <p class="error" id="error-qa.hourlyRate" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>One-Time Costs</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="oneTime.implementationCost">Implementation cost</label>
+              <input type="number" id="oneTime.implementationCost" min="0" step="1" />
+              <p class="error" id="error-oneTime.implementationCost" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="oneTime.trainingCost">Training cost</label>
+              <input type="number" id="oneTime.trainingCost" min="0" step="1" />
+              <p class="error" id="error-oneTime.trainingCost" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="oneTime.migrationCost">Migration cost</label>
+              <input type="number" id="oneTime.migrationCost" min="0" step="1" />
+              <p class="error" id="error-oneTime.migrationCost" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Growth &amp; Finance</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="growth.monthlyUsageGrowthPct">Monthly usage growth (%)</label>
+              <input type="number" id="growth.monthlyUsageGrowthPct" min="0" max="100" step="0.1" />
+              <p class="error" id="error-growth.monthlyUsageGrowthPct" role="status" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="finance.discountRateAnnualPct">Discount rate annual (%)</label>
+              <input type="number" id="finance.discountRateAnnualPct" min="0" max="100" step="0.1" />
+              <p class="error" id="error-finance.discountRateAnnualPct" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="button" id="resetExample">Reset to example</button>
+          <button type="button" id="loadPreset">Load orchestration preset</button>
+          <button type="button" id="downloadCsv" disabled>Download CSV</button>
+          <button type="button" id="exportJson" disabled>Export JSON</button>
+        </div>
+      </form>
+    </section>
+
+    <section aria-labelledby="resultsHeading" class="results-section">
+      <h2 id="resultsHeading">Results</h2>
+      <div class="kpi-grid">
+        <div class="kpi" id="kpiOneTime" aria-live="polite"></div>
+        <div class="kpi" id="kpiOpex" aria-live="polite"></div>
+        <div class="kpi" id="kpiTCO" aria-live="polite"></div>
+        <div class="kpi" id="kpiNPV" aria-live="polite"></div>
+        <div class="kpi" id="kpiEffRun" aria-live="polite"></div>
+        <div class="kpi" id="kpiEffOp" aria-live="polite"></div>
+      </div>
+
+      <section aria-labelledby="totalsHeading">
+        <h3 id="totalsHeading">Totals by horizon</h3>
+        <div class="table-container">
+          <table id="totals-table">
+            <thead>
+              <tr>
+                <th scope="col">Component</th>
+                <th scope="col">12 mo</th>
+                <th scope="col">24 mo</th>
+                <th scope="col">36 mo</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="breakdownHeading">
+        <h3 id="breakdownHeading">Monthly breakdown</h3>
+        <div class="table-container">
+          <table id="monthly-table">
+            <thead>
+              <tr>
+                <th scope="col">Month</th>
+                <th scope="col">Seats</th>
+                <th scope="col">Orchestration</th>
+                <th scope="col">LLM</th>
+                <th scope="col">Storage</th>
+                <th scope="col">Monitoring</th>
+                <th scope="col">QA</th>
+                <th scope="col">Opex</th>
+                <th scope="col">Runs</th>
+                <th scope="col">Ops</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>All vendor presets are placeholders. Replace with current pricing before using for financial decisions.</p>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

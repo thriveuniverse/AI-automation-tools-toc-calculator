@@ -1,0 +1,40 @@
+:root{--bg:#f5f7fb;--card:#fff;--border:#d4d9e2;--accent:#1e40af;--accent-light:#eff3ff;--text:#1f2937;--muted:#4b5563;--error:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+.page-header,.page-footer{background:var(--card);border-bottom:1px solid var(--border);padding:1.5rem clamp(1rem,4vw,3rem)}
+.page-footer{border-top:1px solid var(--border);border-bottom:none;margin-top:3rem}
+main{padding:1.5rem clamp(1rem,4vw,3rem) 3rem;display:grid;gap:2.5rem}
+.form-section,.results-section{background:var(--card);border:1px solid var(--border);border-radius:.75rem;padding:clamp(1.5rem,4vw,2.5rem);box-shadow:0 12px 32px rgba(15,23,42,.08)}
+form{display:grid;gap:2rem}
+fieldset{border:1px solid var(--border);border-radius:.75rem;padding:1.25rem;display:grid;gap:1rem}
+legend{font-weight:600;padding:0 .5rem}
+.field-group{display:flex;flex-wrap:wrap;gap:1.25rem}
+.radio-option{display:flex;align-items:center;gap:.5rem}
+.radio-option input.error-state+label{outline:2px solid var(--error);border-radius:.4rem;padding:.05rem .25rem}
+.field{display:grid;gap:.25rem}
+.field label{font-weight:500}
+input[type=number],select,button{font:inherit}
+input[type=number],select{padding:.6rem .75rem;border-radius:.5rem;border:1px solid var(--border);background:#fff;transition:border-color .2s ease,box-shadow .2s ease}
+input[type=number]:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light)}
+input[type=number].error-state,select.error-state{border-color:var(--error)}
+.error{color:var(--error);font-size:.875rem;min-height:1.2rem}
+.grid{display:grid;gap:1rem}
+@media (min-width:641px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem}
+button{border:none;border-radius:999px;padding:.65rem 1.4rem;background:var(--accent);color:#fff;cursor:pointer;transition:background .2s ease,transform .1s ease}
+button:hover,button:focus-visible{background:#1d2d8f}
+button:focus-visible{outline:3px solid var(--accent-light);outline-offset:2px}
+button:disabled{background:var(--border);color:var(--muted);cursor:not-allowed}
+.kpi-grid{display:grid;gap:1rem}
+@media (min-width:641px){.kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kpi{background:var(--accent-light);border:1px solid var(--border);border-radius:.75rem;padding:1rem;min-height:5rem;display:grid;align-content:center;gap:.35rem}
+.kpi strong{display:block;font-size:1.125rem}
+.kpi .kpi-meta{display:block;font-size:.875rem;color:var(--muted)}
+.table-container{overflow-x:auto;border-radius:.75rem;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:.75rem 1rem;text-align:right;border-bottom:1px solid var(--border)}
+th:first-child,td:first-child{text-align:left}
+tr:nth-child(even) td{background:#f9fbff}
+thead tr{background:var(--accent);color:#fff}
+.page-footer p{margin:0;color:var(--muted)}
+@media (max-width:640px){main{padding:1rem}table{min-width:560px}}
